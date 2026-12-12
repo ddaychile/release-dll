@@ -3069,7 +3069,8 @@ void Weapon_LMG_Fire (edict_t *ent)
 
 	if (bloom)
 	{
-		ent->client->kick_angles[0] = ent->client->machinegun_shots * -lmg_bloom_kick->value;
+		// un valor negativo en la cvar cuenta como 0
+		ent->client->kick_angles[0] = ent->client->machinegun_shots * -(lmg_bloom_kick->value > 0 ? lmg_bloom_kick->value : 0);
 	}
 	else if (level.framenum % 3 == 0)
 	{
@@ -3124,7 +3125,12 @@ void Weapon_LMG_Fire (edict_t *ent)
 
 	// the spread stops growing at the 9th shot, only the recoil keeps climbing
 	if (bloom)
-		spread = LMG_SPREAD + ((ent->client->machinegun_shots > 9 ? 9 : ent->client->machinegun_shots) - 1) * lmg_bloom_step->value;
+	{
+		float	step = lmg_bloom_step->value > 0 ? lmg_bloom_step->value : 0;
+
+		// se redondea, para que un step con decimales no se trunque
+		spread = (int)(LMG_SPREAD + ((ent->client->machinegun_shots > 9 ? 9 : ent->client->machinegun_shots) - 1) * step + 0.5f);
+	}
 
 	fire_gun(ent, start, forward, damage, kick, spread, spread, mod, false);
 
