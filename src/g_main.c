@@ -72,6 +72,8 @@ cvar_t	*g_select_empty;
 cvar_t	*dedicated;
 
 cvar_t	*sv_maxvelocity;
+cvar_t	*lmg_bloom_step;				// spread aimed extra por disparo sostenido (BAR/MP43), default 12
+cvar_t	*lmg_bloom_kick;				// grados de recoil vertical por disparo sostenido (BAR/MP43), default 0.12
 cvar_t	*sv_gravity;
 
 cvar_t	*sv_rollspeed;
