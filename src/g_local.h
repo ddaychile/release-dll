@@ -740,6 +740,8 @@ extern	cvar_t	*dedicated;
 
 extern	cvar_t	*sv_gravity;
 extern	cvar_t	*sv_maxvelocity;
+extern	cvar_t	*lmg_bloom_step;
+extern	cvar_t	*lmg_bloom_kick;
 
 extern	cvar_t	*gun_x, *gun_y, *gun_z;
 extern	cvar_t	*sv_rollspeed;
@@ -2110,8 +2112,6 @@ extern int jpn_index;
 #define PISTOL_SPREAD 10 // valor era 40 hans
 #define LMG_SPREAD 10 // Valor para test era 20 (Original 80)- ZeRo
 #define HMG_SPREAD 10 // Valor para test (Original 100)- ZeRo
-#define LMG_BLOOM_STEP 12	// spread aimed extra por disparo sostenido (BAR/MP43)
-#define LMG_BLOOM_KICK 0.12	// grados de recoil vertical por disparo sostenido (BAR/MP43)
 
 // Medic healthpack: a pack the Medic throws, any teammate that touches it recovers health
 #define HEALTHPACK_HEAL			25		// health that a teammate recovers

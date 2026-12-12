@@ -258,6 +258,10 @@ void InitGame (void)
 	sv_maxvelocity		=	gi.cvar ("sv_maxvelocity",		"2000", 0);
 	sv_gravity			=	gi.cvar ("sv_gravity",			"800",  0);
 
+	// bloom de las LMG (BAR/MP43)
+	lmg_bloom_step		=	gi.cvar ("lmg_bloom_step",		"12",   0);
+	lmg_bloom_kick		=	gi.cvar ("lmg_bloom_kick",		"0.12", 0);
+
 	//Flyingnun Password
 	flyingnun_password  =   gi.cvar("observer_password",	"",   0);
 
